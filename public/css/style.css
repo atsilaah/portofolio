@@ -1,0 +1,154 @@
+:root{
+  --bg:#FDF0F2;
+  --line:#E8A9BC;
+  --rose:#D6577E;
+  --rose-deep:#C13F63;
+  --blob:#F7D3DC;
+  --ink:#3A2530;
+  --muted:#8A6A73;
+}
+html{ scroll-behavior:smooth; }
+*{margin:0;padding:0;box-sizing:border-box;}
+body{ background:var(--bg); color:var(--ink); font-family:'Poppins', sans-serif; overflow-x:hidden; }
+a{ color:inherit; text-decoration:none; }
+
+.sparkle{ position:absolute; color:var(--rose); }
+.blob{ position:absolute; background:var(--blob); border-radius:50%; z-index:0; }
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;
+  display:grid;
+  grid-template-columns:420px 1fr;
+  min-height:100vh;
+  border-bottom:1px solid var(--line);
+  overflow:hidden;
+}
+.hero-left{
+  position:relative;
+  border-right:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px;
+}
+.photo-frame{
+  width:100%;
+  max-width:300px;
+  aspect-ratio:3/4;
+  border:1px solid var(--rose);
+  background:#fff;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--muted);
+  font-size:13px;
+  position:relative; z-index:2;
+  overflow:hidden;
+}
+.hero-right{ position:relative; display:flex; flex-direction:column; justify-content:center; padding:60px 70px; }
+.topnav{
+  position:absolute; top:0; left:0; right:0;
+  display:flex; justify-content:center;
+  align-items:center;
+  padding:30px 70px;
+  border-bottom:1px solid var(--line);
+  font-size:14px; color:var(--rose);
+  z-index:10;
+}
+.topnav-menu{ display:flex; gap:40px; }
+.topnav-menu a{
+  color:var(--rose);
+  font-size:14px;
+  transition:color .2s ease;
+}
+.topnav-menu a:hover{ color:var(--rose-deep); }
+.script{
+  font-family:'Playfair Display', serif;
+  font-style:italic;
+  font-weight:500;
+  font-size:52px;
+  color:var(--rose-deep);
+  position:relative;
+}
+.bold-serif{
+  font-family:'Playfair Display', serif;
+  font-weight:900;
+  font-size:88px;
+  line-height:1;
+  color:var(--rose-deep);
+  margin-bottom:28px;
+}
+.tagline{
+  font-family:'Playfair Display', serif;
+  font-style:italic;
+  font-weight:500;
+  font-size:26px;
+  color:var(--rose-deep);
+}
+
+/* ===== SECTION SHELL ===== */
+section{ position:relative; padding:90px 70px; border-bottom:1px solid var(--line); overflow:hidden; }
+.sec-eyebrow{ display:block; font-family:'Playfair Display', serif; font-style:italic; color:var(--rose-deep); font-size:20px; margin-bottom:6px; }
+.sec-title{ display:block; font-family:'Playfair Display', serif; font-weight:700; font-size:36px; margin-bottom:44px; }
+
+/* ABOUT */
+.about{ display:grid; grid-template-columns:1fr 1fr; gap:60px; position:relative; z-index:1; }
+.about p{ font-size:15px; line-height:1.9; color:var(--ink); margin-bottom:16px; max-width:52ch; }
+.fact{ display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding:14px 0; font-size:14px; }
+.fact .k{ color:var(--muted); }
+.fact .v{ font-weight:500; color:var(--rose-deep); }
+
+/* SKILLS */
+.skill-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; position:relative; z-index:1; }
+.skill-card{ border:1px solid var(--line); background:#fff; padding:28px; border-radius:4px; }
+.skill-card h4{ font-family:'Playfair Display', serif; font-style:italic; color:var(--rose-deep); font-size:19px; margin-bottom:16px; }
+.skill-card ul{ list-style:none; display:flex; flex-direction:column; gap:10px; }
+.skill-card li{ font-size:14px; color:var(--ink); }
+
+/* PROJECTS heading (di atas semua section proyek) */
+.proj-heading{ padding:90px 70px 0; position:relative; z-index:1; }
+
+/* Tiap proyek jadi section penuh sendiri, berurutan saat discroll */
+.project-section{ background:#fff; }
+.proj-title-big{ font-family:'Playfair Display', serif; font-weight:900; font-size:44px; color:var(--rose-deep); margin-bottom:6px; position:relative; z-index:1; }
+.detail-subtitle{ font-size:15px; color:var(--muted); margin-bottom:24px; position:relative; z-index:1; }
+.detail-desc{ font-size:15px; line-height:1.9; color:var(--ink); max-width:64ch; margin-bottom:44px; position:relative; z-index:1; }
+
+/* Screenshot besar, terpisah dari galeri dokumen */
+.proj-screenshot{
+  position:relative; z-index:1;
+  border:1px solid var(--line);
+  background:var(--bg);
+  margin-bottom:56px;
+  overflow:hidden;
+  max-width:750px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.proj-screenshot img{ width:100%; display:block; }
+
+/* Galeri dokumen pendukung, dipisah heading kecil */
+.doc-heading{ font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:18px; position:relative; z-index:1; }
+.doc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; position:relative; z-index:1; }
+.doc-card{ background:var(--bg); border:1px solid var(--line); }
+.doc-photo{ aspect-ratio:4/3; background:var(--blob); overflow:hidden; }
+.doc-label{ font-size:13px; font-weight:500; color:var(--ink); padding:12px 14px; }
+
+/* CONTACT */
+.contact{ text-align:center; }
+.contact .bold-serif{ font-size:52px; margin-bottom:20px; }
+.contact p{ font-size:15px; color:var(--muted); max-width:46ch; margin:0 auto 32px; }
+.contact-links{ display:flex; justify-content:center; gap:36px; font-size:14px; color:var(--rose-deep); position:relative; z-index:1; }
+.contact-links a{ border-bottom:1px solid var(--rose); padding-bottom:3px; }
+
+footer{ text-align:center; padding:26px; font-size:12px; color:var(--muted); }
+
+@media (max-width:900px){
+  .hero{ grid-template-columns:1fr; }
+  .hero-left{ border-right:none; border-bottom:1px solid var(--line); padding:100px 30px 40px; }
+  .hero-right{ padding:50px 30px; }
+  .bold-serif{ font-size:56px; }
+  .topnav{ padding:20px 30px; }
+  section, .proj-heading{ padding:60px 30px; }
+  .about, .skill-grid, .doc-grid{ grid-template-columns:1fr; }
+  .proj-title-big{ font-size:32px; }
+}
